@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.python_deps/
+.venv/
+venv/
+
+# Local datasets and generated analytical outputs
+ticks_dataset/
+raw/
+derived/
+reports/
+statistics/
+*.wal
+*.parquet
+
+# Temporary fixtures and work files
+.stage3_fixture/
+.stage3_fixture_builder.py
+tmp/
+*.log
+*.inspect.ndjson
+
+# Unrelated binary artifacts kept in this workspace
+*.pptx
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
