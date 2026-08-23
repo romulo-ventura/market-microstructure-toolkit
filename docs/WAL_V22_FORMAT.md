@@ -71,9 +71,9 @@ registros só são anexados depois dessa recuperação.
 ## Conversão
 
 ```powershell
-C:\Users\romul\.conda\envs\ticks\python.exe wal_to_parquet.py `
-  --input "C:\caminho\ProjetoTicks_WAL" `
-  --output "D:\drive\vault\Projeto Ticks\analise_microestrutura"
+python .\wal_to_parquet.py `
+  --input "CAMINHO_DO_PROJETO_TICKS_WAL" `
+  --output ".\ticks_dataset"
 ```
 
 O conversor atualizado continua aceitando WAL 2.1. Se algum arquivo falhar, os

@@ -20,6 +20,11 @@ statistics/
 tmp/
 *.log
 *.inspect.ndjson
+network_captures/
+memory_captures/
+*.dmp
+*.etl
+*.pcapng
 
 # Unrelated binary artifacts kept in this workspace
 *.pptx
