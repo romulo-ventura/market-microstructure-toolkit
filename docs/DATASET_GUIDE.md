@@ -179,6 +179,41 @@ Os campos `ofi_l2_k*` são proxies baseados nas mudanças de liquidez observadas
 não devem ser apresentados automaticamente como equivalentes a uma implementação
 canônica de MLOFI sem validação adicional da definição e do feed.
 
+### Script Stage 2 versão 2
+
+`ticks_stage2_microstructure_v2.py` é uma variante independente do script original
+`ticks_stage2_microstructure.py`. Ela usa as mesmas entradas, partições, métricas e
+arquivos de saída, para que as duas versões possam ser comparadas no mesmo dataset.
+
+Antes de reconstruir os deltas, a versão 2 filtra `raw/book_levels` para manter apenas
+os níveis cujo `(symbol, session_id, snapshot_sequence)` corresponde a um evento de
+book em `derived/book_features` (`sequence`). O filtro é vetorizado e evita percorrer
+níveis órfãos na reconstrução. Os snapshots válidos continuam sendo processados pela
+junção vetorizada por sessão.
+
+A escrita também valida as chaves de partição `symbol`, `date` e `hour`. Se alguma
+linha não tiver essas chaves, a execução falha com uma mensagem explícita em vez de
+descartar silenciosamente linhas durante o agrupamento.
+
+Para executar a variante 2:
+
+```powershell
+python ticks_stage2_microstructure_v2.py --dataset ticks_dataset
+```
+
+Para separar os resultados da pasta de entrada, informe `--output`:
+
+```powershell
+python ticks_stage2_microstructure_v2.py `
+    --dataset ticks_dataset `
+    --output ticks_dataset_stage2_v2
+```
+
+O ensaio de validação com seis arquivos de entrada produziu 12.870 linhas de features,
+36.910 deltas e 12.831 linhas de OFI. As saídas particionadas e os relatórios ficaram
+idênticos aos da versão original nesse conjunto. Um teste com um snapshot sem evento
+correspondente confirmou que o nível órfão é ignorado sem alterar os deltas.
+
 ## 6. Resultados estatísticos
 
 ### `statistics/correlations`
